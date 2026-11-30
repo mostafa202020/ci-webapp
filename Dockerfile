@@ -1,8 +1,13 @@
-# Image officielle Tomcat 11 avec Java 17
-FROM tomcat:11.0-jdk17-temurin
+FROM tomcat:11.0-jdk21-temurin
 
-# Déployer l'application sous le contexte /ci-webapp
-COPY target/ci-webapp.war /usr/local/tomcat/webapps/ci-webapp.war
+# Remove default web applications (optional)
+RUN rm -rf /usr/local/tomcat/webapps/*
 
-# Tomcat écoute sur le port 8080 à l'intérieur du conteneur
+# Deploy your application
+COPY target/ci-webapp.war /usr/local/tomcat/webapps/ROOT.war
+
+# Expose Tomcat port
 EXPOSE 8080
+
+# Start Tomcat
+CMD ["catalina.sh", "run"]
